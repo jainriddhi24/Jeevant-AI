@@ -263,9 +263,16 @@ class _HealthLockerScreenState extends State<HealthLockerScreen> {
         TextButton(onPressed: () => Navigator.pop(ctx), child: const TranslatedText("Cancel")),
         ElevatedButton(onPressed: () { Navigator.pop(ctx);
           setState(() => _isExporting = true);
-          Future.delayed(const Duration(seconds: 2), () { if (mounted) { setState(() => _isExporting = false);
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TranslatedText("✅ Records exported to ABDM"), backgroundColor: Color(0xFF22A36A)));
-          }});
+          Future.delayed(const Duration(seconds: 2), () {
+            if (!context.mounted) return;
+            setState(() => _isExporting = false);
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: TranslatedText("✅ Records exported to ABDM"),
+                backgroundColor: Color(0xFF22A36A),
+              ),
+            );
+          });
         }, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF22A36A)), child: const TranslatedText("Export")),
       ],
     ));

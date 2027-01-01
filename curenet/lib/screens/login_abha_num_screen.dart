@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import '../core/translated_text.dart';
 import '../core/abdm_crypto.dart';
 import '../services/abdm_service.dart';
@@ -133,7 +132,7 @@ class _LoginAbhaNumScreenState extends State<LoginAbhaNumScreen> {
                         // 3. Request OTP from ABDM Gateway
                         final response = await AbdmService.requestAadhaarOtp(encryptedAadhaar: encryptedAbha);
 
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         setState(() => _isLoading = false);
 
                         // 4. Pass the transaction ID to the OTP Screen
@@ -150,7 +149,7 @@ class _LoginAbhaNumScreenState extends State<LoginAbhaNumScreen> {
                       } catch (e) {
                         // Fallback constraint (Handles Sandbox DNS/VPN errors seamlessly if offline)
                         debugPrint("ABDM Sandbox failure (Offline): $e");
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         setState(() => _isLoading = false);
                         Navigator.pushNamed(
                           context, 

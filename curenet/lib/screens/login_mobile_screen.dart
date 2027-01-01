@@ -193,6 +193,7 @@ class _LoginMobileScreenState extends State<LoginMobileScreen> {
                                   return;
                                 }
                                 await auth.loginWithMobile(mobile);
+                                if (!context.mounted) return;
                                 if (auth.status == AuthStatus.error) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(content: Text(auth.error ?? 'An error occurred')),

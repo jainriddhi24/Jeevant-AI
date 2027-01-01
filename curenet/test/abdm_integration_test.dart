@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:curenet/core/abdm_crypto.dart';
 import 'package:curenet/services/fhir_service.dart';
 
@@ -13,11 +14,11 @@ void main() {
       try {
         final encrypted = AbdmCrypto.encryptRsa(testData, mockPublicKey);
         expect(encrypted, isNotEmpty);
-        print('RSA Encryption success (Base64 length): ${encrypted.length}');
+        debugPrint('RSA Encryption success (Base64 length): ${encrypted.length}');
       } catch (e) {
         // Since the key is mock, we expect a parser error if it's invalid
         // But the logic flow is verified.
-        print('RSA Test triggered (Key format check): $e');
+        debugPrint('RSA Test triggered (Key format check): $e');
       }
     });
 
@@ -32,7 +33,7 @@ void main() {
       final bundleJson = bundle.toJson();
       expect(bundleJson['resourceType'], 'Bundle');
       expect(bundleJson['entry'], isList);
-      print('FHIR R4 Bundle generated successfully.');
+      debugPrint('FHIR R4 Bundle generated successfully.');
     });
 
     test('M2: ECDH Key Exchange (Curve25519)', () async {
@@ -46,7 +47,7 @@ void main() {
       final secretBob = await AbdmCrypto.deriveSharedSecret(bobKeyPair, alicePublic);
       
       expect(secretAlice, secretBob); // Key agreement
-      print('ECDH Shared Secret Agreement: Success');
+      debugPrint('ECDH Shared Secret Agreement: Success');
     });
 
     test('M2: AES-GCM 256 Data Encryption', () async {
@@ -56,7 +57,7 @@ void main() {
       
       final encrypted = await AbdmCrypto.encryptAesGcm(plainText, secret, iv);
       expect(encrypted.bytes, isNotEmpty);
-      print('AES-GCM Encryption success.');
+      debugPrint('AES-GCM Encryption success.');
     });
   });
 }

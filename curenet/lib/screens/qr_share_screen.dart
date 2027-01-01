@@ -32,6 +32,7 @@ class _QrShareScreenState extends State<QrShareScreen> {
 
   Future<void> _buildQrPayload() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     final auth = Provider.of<AuthProvider>(context, listen: false);
     final user = auth.userProfile;
     final bool isArjun = DataMode.activeUserId == DataMode.arjunId;
@@ -212,7 +213,14 @@ class _QrShareScreenState extends State<QrShareScreen> {
                               size: 220,
                               gapless: false,
                               backgroundColor: Colors.white,
-                              foregroundColor: const Color(0xFF0D2240),
+                              eyeStyle: const QrEyeStyle(
+                                eyeShape: QrEyeShape.square,
+                                color: Color(0xFF0D2240),
+                              ),
+                              dataModuleStyle: const QrDataModuleStyle(
+                                dataModuleShape: QrDataModuleShape.square,
+                                color: Color(0xFF0D2240),
+                              ),
                               errorStateBuilder: (cxt, err) {
                                 return const Center(
                                   child: Text(

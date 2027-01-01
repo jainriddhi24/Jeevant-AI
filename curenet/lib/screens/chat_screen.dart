@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
 import 'dart:async';
 import '../core/voice_helper.dart';
 import '../core/translated_text.dart';
@@ -195,17 +194,26 @@ class _ChatScreenState extends State<ChatScreen> {
 
           String currentLang = AppLanguage.selectedLanguage.value;
           String localeId = 'en_US';
-          if (currentLang == 'Hindi') localeId = 'hi_IN';
-          else if (currentLang == 'Bengali') localeId = 'bn_IN';
-          else if (currentLang == 'Telugu') localeId = 'te_IN';
-          else if (currentLang == 'Marathi') localeId = 'mr_IN';
-          else if (currentLang == 'Tamil') localeId = 'ta_IN';
-          else if (currentLang == 'Gujarati') localeId = 'gu_IN';
-          else if (currentLang == 'Kannada') localeId = 'kn_IN';
-          else if (currentLang == 'Malayalam') localeId = 'ml_IN';
+          if (currentLang == 'Hindi') {
+            localeId = 'hi_IN';
+          } else if (currentLang == 'Bengali') {
+            localeId = 'bn_IN';
+          } else if (currentLang == 'Telugu') {
+            localeId = 'te_IN';
+          } else if (currentLang == 'Marathi') {
+            localeId = 'mr_IN';
+          } else if (currentLang == 'Tamil') {
+            localeId = 'ta_IN';
+          } else if (currentLang == 'Gujarati') {
+            localeId = 'gu_IN';
+          } else if (currentLang == 'Kannada') {
+            localeId = 'kn_IN';
+          } else if (currentLang == 'Malayalam') {
+            localeId = 'ml_IN';
+          }
 
           _speech.listen(
-            localeId: localeId,
+            listenOptions: stt.SpeechListenOptions(localeId: localeId),
             onResult: (val) => setState(() {
               _controller.text = val.recognizedWords;
             }),
@@ -216,17 +224,20 @@ class _ChatScreenState extends State<ChatScreen> {
       setState(() => _isListening = false);
       if (AppConfig.hasBhashiniKey) {
         final path = await _audioRecorder.stop();
+        if (!context.mounted) return;
         if (path != null) {
+          final messenger = ScaffoldMessenger.of(context);
           // Show some UI indication that it's transcribing...
-          ScaffoldMessenger.of(context).showSnackBar(
+          messenger.showSnackBar(
             const SnackBar(content: Text('Transcribing...'), duration: Duration(seconds: 1)),
           );
           final text = await BhashiniAsrService.transcribeAudio(path, language: AppLanguage.selectedLanguage.value);
+          if (!context.mounted) return;
           if (text != null && text.isNotEmpty) {
             setState(() => _controller.text = text);
             _sendMessage();
           } else {
-            ScaffoldMessenger.of(context).showSnackBar(
+            messenger.showSnackBar(
               const SnackBar(content: Text('Could not transcribe audio. Please try again.')),
             );
           }
@@ -244,9 +255,9 @@ class _ChatScreenState extends State<ChatScreen> {
     if (!_useMedicalContext) return "[MEDICAL_RECORDS]\nAccess Disabled by User\n[/MEDICAL_RECORDS]";
 
     final prefs = await SharedPreferences.getInstance();
-    final String? recordsJson = prefs.getString(DataMode.storageKey('health_records'));
-    final String? abhaAddress = prefs.getString('abha_address') ?? 'Not provided';
-    final String? userName = prefs.getString('user_name') ?? 'User';
+    final recordsJson = prefs.getString(DataMode.storageKey('health_records'));
+    final abhaAddress = prefs.getString('abha_address') ?? 'Not provided';
+    final userName = prefs.getString('user_name') ?? 'User';
 
     String context = "[PATIENT_PROFILE]\nName: $userName\nABHA: $abhaAddress\n\n[MEDICAL_RECORDS]\n";
     
@@ -611,7 +622,7 @@ class _ChatScreenState extends State<ChatScreen> {
           Switch(
             value: value, 
             onChanged: onChanged,
-            activeColor: const Color(0xFF10A37F),
+            activeThumbColor: const Color(0xFF10A37F),
           ),
         ],
       ),
@@ -880,7 +891,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Switch(
                         value: _isTemporary,
                         onChanged: _toggleTemporary,
-                        activeColor: const Color(0xFF10A37F),
+                        activeThumbColor: const Color(0xFF10A37F),
                       ),
                     ],
                   ),

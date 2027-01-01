@@ -5,6 +5,8 @@
 /// In production this class would be populated from ABDM profile API + local vault.
 /// For all other users, empty defaults are returned.
 
+library;
+
 class Persona {
   // ─── IDENTITY ──────────────────────────────────────────────────────────────
   static const String name = 'Arjun Mishra';

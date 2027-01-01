@@ -132,6 +132,7 @@ class _DocScanScreenState extends State<DocScanScreen> with SingleTickerProvider
         _uploadXFile(photo);
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to open gallery: $e')),
       );
@@ -201,6 +202,7 @@ class _DocScanScreenState extends State<DocScanScreen> with SingleTickerProvider
         throw Exception('Server rejected upload (${response.statusCode}).');
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isUploading = false;
         _pickedFile = null; // Reset to show camera again

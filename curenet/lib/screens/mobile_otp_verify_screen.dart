@@ -166,8 +166,12 @@ class _MobileOtpVerifyScreenState extends State<MobileOtpVerifyScreen> {
   @override
   void dispose() {
     _timer?.cancel();
-    _otpControllers.forEach((c) => c.dispose());
-    _focusNodes.forEach((f) => f.dispose());
+    for (final controller in _otpControllers) {
+      controller.dispose();
+    }
+    for (final focusNode in _focusNodes) {
+      focusNode.dispose();
+    }
     super.dispose();
   }
 }
